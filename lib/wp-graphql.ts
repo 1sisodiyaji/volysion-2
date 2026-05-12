@@ -1,6 +1,6 @@
 import { Career, CustomerStory, ReleaseNote } from './types';
 
-const WP_GRAPHQL_URL = process.env.WP_GRAPHQL_URL || 'https://beta.radius-ois.ai';
+const WP_GRAPHQL_URL = process.env.WP_GRAPHQL_URL || 'https://radius-ois.ai';
 
 export async function wpQuery<T>(query: string, variables: Record<string, unknown> = {}, revalidate: number = 3600): Promise<T> {
   const response = await fetch(`${WP_GRAPHQL_URL}/graphql`, {

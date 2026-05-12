@@ -1,6 +1,6 @@
 import { WPPage, WPPost, MenuItem } from './types';
 
-const WP_BASE_URL = process.env.WP_BASE_URL || 'https://beta.radius-ois.ai';
+const WP_BASE_URL = process.env.WP_BASE_URL || 'https://radius-ois.ai';
 
 async function fetchWP<T>(endpoint: string, revalidate: number = 3600): Promise<T> {
   const url = `${WP_BASE_URL}/wp-json${endpoint}`;
@@ -25,6 +25,14 @@ export async function getPageBySlug(slug: string, revalidate: number = 3600): Pr
 
 export async function getPageById(id: number, revalidate: number = 3600): Promise<WPPage> {
   return fetchWP<WPPage>(`/wp/v2/pages/${id}?_embed`, revalidate);
+}
+
+export async function getElementsKitTemplate(id: number, revalidate: number = 3600): Promise<WPPage> {
+  // ElementsKit templates might be exposed under elementskit_template. If not, this gracefully handles it
+  return fetchWP<WPPage>(`/wp/v2/elementskit_template/${id}?_embed`, revalidate).catch(err => {
+    console.warn(`Could not fetch elementskit_template ${id}. Falling back to pages endpoint.`);
+    return fetchWP<WPPage>(`/wp/v2/pages/${id}?_embed`, revalidate);
+  });
 }
 
 export async function getAllPageSlugs(revalidate: number = 3600): Promise<{ slug: string }[]> {

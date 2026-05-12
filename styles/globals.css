@@ -1,0 +1,24 @@
+@import './vendor/elementor-frontend.min.css';
+@import './vendor/elementor-pro.min.css';
+@import './vendor/elementskit.min.css';
+
+/* Astra child theme overrides */
+@import './theme/style.css';
+
+/* Global resets for body if needed, otherwise rely on Astra child theme */
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+}

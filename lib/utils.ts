@@ -4,7 +4,7 @@ export function formatSlug(slug: string): string {
 }
 
 export function getFullUrl(path: string): string {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beta.radius-ois.ai';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://radius-ois.ai';
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
   return `${baseUrl}${cleanPath}`;
 }
